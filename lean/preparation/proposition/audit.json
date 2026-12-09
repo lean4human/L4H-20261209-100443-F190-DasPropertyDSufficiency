@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positivity test excludes zero and includes one. All order-one groups are trivial and nilpotent, so at one the nonnilpotent antecedent fails.",
+      "clause": "positive-order",
+      "conclusion": "The implication applies separately at every eligible positive order, and its conclusion uses the same value of n as the premise.",
+      "definitions": "For positive integers, Lean's natural n with a proof of 0 < n has exactly the domain of orders given in the opening sentence of Problem 7.1.",
+      "dependencies": "Lean uses the ordinary order on ℕ and Nat.card on finite carriers, whose group structure supplies a nonempty type.",
+      "hypotheses": "The condition 0 < n is an explicit premise. The frozen statement imposes no upper bound or prime factorization assumption on n.",
+      "nonvacuity": "Order six is positive and admits the nonnilpotent group S₃. This supplies an instance where the universal assertion requires a witness.",
+      "quantifiers": "The outer universal binder ranges over every natural n and requires positivity before considering either finite-group witness.",
+      "scope_and_credit": "Angsuman Das specifies positive integers in the first sentence of Problem 7.1 on printed page 9. The fixed upstream theorem quantifies over that full domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite groups of prime-power order and the trivial group are nilpotent. Consequently those positive orders cannot supply a witness to this premise.",
+      "clause": "nonnilpotent-witness",
+      "conclusion": "An eligible H triggers the requirement to produce a finite G at order n. The target allows the choice of G to depend on the input witness.",
+      "definitions": "The bundle supplies an actual finite group, Nat.card measures its order, and negation of Group.IsNilpotent expresses nonnilpotence.",
+      "dependencies": "The frozen Mathlib import provides Group.IsNilpotent. The two local instances recover the group law and finiteness declared in the bundle.",
+      "hypotheses": "Both Nat.card H.carrier = n and failure of nilpotence must hold for the very same witness H under its bundled group operation.",
+      "nonvacuity": "The Sylow 2-subgroups of S₃ are not normal. A finite nilpotent group has normal Sylow subgroups, so S₃ supplies the premise at n = 6.",
+      "quantifiers": "For a fixed n the premise asserts existence of a single eligible H. It imposes no requirement on the other groups of that order.",
+      "scope_and_credit": "Problem 7.1 states existence of a nonnilpotent group of order n as the necessary condition obtained from Das's Lemma 2.1(4). The question uses it as the antecedent for sufficiency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cyclic group of order n has property D but fails the separate noncyclic conjunct. The sole order-one group also fails that conjunct, consistently with the false antecedent at one.",
+      "clause": "noncyclic-property-d-witness",
+      "conclusion": "The outcome is one finite group of exact order n that is both noncyclic and has property D, as required by the opening sentence of Problem 7.1.",
+      "definitions": "Nat.card G.carrier is the group order, ¬ IsCyclic expresses noncyclicity, and DasPropertyD.Holds is the injectivity of order on normal subgroups.",
+      "dependencies": "The conclusion uses Mathlib's IsCyclic and the local property D definition with the group instance obtained from G's stored group field.",
+      "hypotheses": "The required witness is predicated only on positive n and the existence of a nonnilpotent finite H of that order. The witness need not be the supplied H.",
+      "nonvacuity": "S₃ witnesses the conclusion at order six. Its noncommutativity rules out cyclicity, and the normal subgroup orders are 1, 3 and 6.",
+      "quantifiers": "The conclusion binds its own existential finite group G after n and the premise have been fixed. The three conjuncts all refer to G.",
+      "scope_and_credit": "Das specifies the desired group in Problem 7.1, page 9. The pinned TrureTuring declaration constructs a witness of this precise kind and order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes the trivial subgroup and the full group, and when U and V coincide the conclusion is already satisfied. When G is trivial those two distinguished subgroups coincide.",
+      "clause": "property-d",
+      "conclusion": "Equal orders force equality for normal subgroups. This is logically equivalent to distinct normal subgroups having distinct orders.",
+      "definitions": "The cardinality used is the cardinality of each subgroup subtype. Equality U = V means the same subgroup of G, which is the equal-order form of Definition 1.1.",
+      "dependencies": "The helper depends on the ambient Group structure, Mathlib's subgroup normality predicate and Nat.card. Although the helper is defined for any group carrier, the target applies it to a finite carrier.",
+      "hypotheses": "Both subgroup normality conditions are separate premises, and the equation uses the orders of those same subgroups in the same ambient group.",
+      "nonvacuity": "In S₃ the three normal subgroups have distinct orders. In the abelian group C₂ × C₂ the three order-two subgroups are all normal, so its property D test fails.",
+      "quantifiers": "For each group being tested, the definition quantifies over every pair of subgroups U and V, applying the equality conclusion to any normal pair of equal order.",
+      "scope_and_credit": "Das gives this condition in Definition 1.1 on printed page 1. The fixed upstream PropertyD uses the same premises and conclusion on the same subgroups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order without a nonnilpotent group supplies no antecedent. The assertion still covers that order, as it covers arbitrarily large orders with a witness and exact equality of both orders.",
+      "clause": "sufficiency-direction",
+      "conclusion": "The requested positive proposition is the implication from the nonnilpotent witness to the noncyclic property D witness. Das's existing converse yields the full order characterization when combined with it.",
+      "definitions": "The two predicates on orders have independent finite-group witnesses. Each predicate measures its own carrier with Nat.card and equates the result to the same n.",
+      "dependencies": "The proposition itself uses the frozen Mathlib import and local definitions. The cited Lean solution uses the fully proved arithmetic bridge from NilpotentOrders and the exact-order construction from Sufficiency.",
+      "hypotheses": "The phrase “this condition” refers to the preceding existence of a nonnilpotent group of order n. The frozen implication places that existence on the premise side.",
+      "nonvacuity": "The implication has an inhabited antecedent at six. Independent witnesses are meaningful since the order does not determine a group, even among finite nonnilpotent groups.",
+      "quantifiers": "For every positive n, the existence of a finite nonnilpotent group of order n implies the existence of a finite noncyclic group of order n with property D.",
+      "scope_and_credit": "Das's Problem 7.1 asks for this direction after citing his Lemma 2.1(4) for necessity. TrureTuring supplies the positive answer. The solvable and nonsolvable classification requests in Problems 7.2 and 7.3 remain distinct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78b9998e2aa825605d70a58a49533d8f730a6a32c7de95f20c27dca5eef846d1",
+  "repository": "lean4human/L4H-20261209-100443-F190-DasPropertyDSufficiency",
+  "reviewer_operation": "site-review-zsce5p4F8WB94WzroDmj_XLnCR72IGyHKqFS2LI1qg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2611.36043v1, Definition 1.1 on page 1 defines property D by distinct orders of distinct normal subgroups, and Section 2 on page 2 states that all groups are finite. Problem 7.1 on page 9 fixes a positive order n, seeks a noncyclic group with property D at that order, gives existence of a nonnilpotent group at the same order as the necessary condition, and asks for sufficiency. The frozen README and Lean retain both independent existential witnesses, both order equalities and the full normal subgroup test. Lemma 2.1(4), stated on page 2 and proved on page 3, gives necessity. Its combination with the registered implication yields the order criterion in the opening sentence of Problem 7.1. The examples and computation in the paper cover particular orders. The full sufficiency theorem is supplied separately by TrureTuring. The finite solvable and nonsolvable classification questions and the two specific requests of Problem 7.3 have distinct scopes.",
+  "source_digest": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461",
+  "target_id": "proposition"
+}
