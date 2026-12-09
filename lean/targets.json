@@ -24,6 +24,30 @@
           "value": "充分性一旦成立，结合引理 2.1(4) 即可刻画具有性质 D 的非循环有限群的可能阶数。这些阶数恰为非幂零有限群能够取到的阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit positive premise excludes n = 0. At n = 1 and at positive prime-power orders every finite group is nilpotent, so the antecedent fails. The normal subgroup condition includes the trivial subgroup and the whole group.",
+        "correspondence": {
+          "conclusion": "There exists a finite noncyclic group of order n whose normal subgroup orders determine the subgroups. The conclusion may be witnessed by a group independent of the witness for the premise.",
+          "correspondence": "The positive natural quantifier, the finite-group bundles and the same Nat.card equalities express the manuscript statement. The property D helper gives precisely the equal-order implication for arbitrary normal subgroups.",
+          "definitions": "Section 1, Definition 1.1 gives injectivity of order among normal subgroups. Section 2 sets the finite-group convention throughout the paper. The Lean structure packages a carrier, its group law and its finiteness.",
+          "hypotheses": "The order n is positive and one finite nonnilpotent group has order n. The premise ranges over actual groups rather than imposing arithmetic restrictions on n.",
+          "reviewer": "site-review-zsce5p4F8WB94WzroDmj_XLnCR72IGyHKqFS2LI1qg4",
+          "scope": "The registered assertion is the sufficiency asked in Problem 7.1. Das's Lemma 2.1(4) supplies necessity and the pinned TrureTuring theorem supplies sufficiency. Problems 7.2 and 7.3 seek separate classifications.",
+          "source_statement": "Angsuman Das, arXiv:2611.36043v1, Section 7, Problem 7.1, printed and PDF page 9. The final question asks whether the preceding necessary condition is sufficient."
+        },
+        "dependencies": "The frozen target imports Mathlib.GroupTheory.Nilpotent and defines its own finite bundle and property D. The separate Solution.lean invokes the fixed TrureTuring theorem and transports the witnesses by reusing their carriers and instance fields.",
+        "domains": "The order ranges over all positive natural numbers. Both group witnesses carry a Group and a Finite instance on a Type carrier. Every abstract finite group has an isomorphic representative on a finite standard type.",
+        "evidence": {
+          "audit_sha256": "d3f3409e6d1a2c6fbc1eb62b46b997f734ddd2fd0f94b093b61d7468e036bd58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78b9998e2aa825605d70a58a49533d8f730a6a32c7de95f20c27dca5eef846d1"
+        },
+        "nonvacuity": "At order six the symmetric group S₃ has a nonnormal Sylow 2-subgroup, so it is nonnilpotent. It is also noncyclic, and its normal subgroups have the distinct orders 1, 3 and 6.",
+        "preparer": "site-publication-b3b5a32289f66109377eae3b0158572d53d9e2ea",
+        "reviewer": "site-review-zsce5p4F8WB94WzroDmj_XLnCR72IGyHKqFS2LI1qg4",
+        "source_sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461",
+        "target_digest": "63c6f0214013d6d9ba8b083bf44a0f354a8950ce63594f0b57cd73d6260ad4d1"
+      },
       "source": {
         "authors": [
           "Angsuman Das"
@@ -34,7 +58,7 @@
         "revision": "b3b5a32289f66109377eae3b0158572d53d9e2ea",
         "sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63c6f0214013d6d9ba8b083bf44a0f354a8950ce63594f0b57cd73d6260ad4d1"
     }
   }
