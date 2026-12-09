@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer",
+      "id": "positive-order",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a non-nilpotent finite group $H$ of order $n$",
+      "id": "nonnilpotent-witness",
+      "lean_fragment": "(∃ H : DasPropertyD.FiniteGroup, Nat.card H.carrier = n ∧\n      ¬ Group.IsNilpotent H.carrier) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a noncyclic finite group $G$ of order $n$ with property D?",
+      "id": "noncyclic-property-d-witness",
+      "lean_fragment": "∃ G : DasPropertyD.FiniteGroup,\n      Nat.card G.carrier = n ∧ ¬ IsCyclic G.carrier ∧ DasPropertyD.Holds G.carrier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of normal subgroups $U,V\\trianglelefteq G$, equality $|U|=|V|$ implies $U=V$.",
+      "id": "property-d",
+      "lean_fragment": "∀ U V : Subgroup G, U.Normal → V.Normal → Nat.card U = Nat.card V → U = V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this condition sufficient?",
+      "id": "sufficiency-direction",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    (∃ H : DasPropertyD.FiniteGroup, Nat.card H.carrier = n ∧\n      ¬ Group.IsNilpotent H.carrier) →\n    ∃ G : DasPropertyD.FiniteGroup,\n      Nat.card G.carrier = n ∧ ¬ IsCyclic G.carrier ∧ DasPropertyD.Holds G.carrier",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3b5a32289f66109377eae3b0158572d53d9e2ea",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a noncyclic group with property D at each order at which some finite nonnilpotent group exists. Combined with the lemma, an affirmative answer gives the order characterization.",
+      "credit": "Angsuman Das defines property D, proves necessity in Lemma 2.1(4), and poses sufficiency in Problem 7.1. The pinned TrureTuring theorem proves sufficiency using an arithmetic implication from the nilpotent-number criterion and a group construction.",
+      "motivation": "Das asks which positive integers occur as orders of noncyclic finite groups with property D. Lemma 2.1(4) reduces the open part of the order classification to sufficiency.",
+      "statement": "Let $n$ be a positive integer for which there exists a non-nilpotent finite group $H$ of order $n$. Must there exist a noncyclic finite group $G$ of order $n$ with property D?",
+      "title": "Sufficiency in Das’s Problem 7.1 on orders admitting noncyclic groups with property D"
+    },
+    "zh": {
+      "contribution": "目标要求在每个存在非幂零有限群的阶上构造一个同阶、具有性质 D 的非循环有限群。肯定答案与引理 2.1(4) 合在一起即得这些阶的刻画。",
+      "credit": "Angsuman Das 定义性质 D，在引理 2.1(4) 证明必要性，并在问题 7.1 提出充分性。固定版本的 TrureTuring 用幂零数判据的算术推论及有限群构造证明充分性。",
+      "motivation": "Das 询问哪些正整数可作为具有性质 D 的非循环有限群的阶。引理 2.1(4) 给出了必要条件，因此剩下的开放部分是充分性。",
+      "statement": "设 $n$ 为正整数，且存在一个阶为 $n$ 的非幂零有限群 $H$。是否一定存在一个阶为 $n$、具有性质 D 的非循环有限群 $G$？",
+      "title": "Das 问题 7.1 的充分性方向（具有性质 D 的非循环有限群的阶数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100443-F190-DasPropertyDSufficiency",
+  "review_scope": {
+    "boundary_cases": "The explicit positive premise excludes n = 0. At n = 1 and at positive prime-power orders every finite group is nilpotent, so the antecedent fails. The normal subgroup condition includes the trivial subgroup and the whole group.",
+    "correspondence": {
+      "conclusion": "There exists a finite noncyclic group of order n whose normal subgroup orders determine the subgroups. The conclusion may be witnessed by a group independent of the witness for the premise.",
+      "correspondence": "The positive natural quantifier, the finite-group bundles and the same Nat.card equalities express the manuscript statement. The property D helper gives precisely the equal-order implication for arbitrary normal subgroups.",
+      "definitions": "Section 1, Definition 1.1 gives injectivity of order among normal subgroups. Section 2 sets the finite-group convention throughout the paper. The Lean structure packages a carrier, its group law and its finiteness.",
+      "hypotheses": "The order n is positive and one finite nonnilpotent group has order n. The premise ranges over actual groups rather than imposing arithmetic restrictions on n.",
+      "reviewer": "site-review-zsce5p4F8WB94WzroDmj_XLnCR72IGyHKqFS2LI1qg4",
+      "scope": "The registered assertion is the sufficiency asked in Problem 7.1. Das's Lemma 2.1(4) supplies necessity and the pinned TrureTuring theorem supplies sufficiency. Problems 7.2 and 7.3 seek separate classifications.",
+      "source_statement": "Angsuman Das, arXiv:2611.36043v1, Section 7, Problem 7.1, printed and PDF page 9. The final question asks whether the preceding necessary condition is sufficient."
+    },
+    "dependencies": "The frozen target imports Mathlib.GroupTheory.Nilpotent and defines its own finite bundle and property D. The separate Solution.lean invokes the fixed TrureTuring theorem and transports the witnesses by reusing their carriers and instance fields.",
+    "domains": "The order ranges over all positive natural numbers. Both group witnesses carry a Group and a Finite instance on a Type carrier. Every abstract finite group has an isomorphic representative on a finite standard type.",
+    "nonvacuity": "At order six the symmetric group S₃ has a nonnormal Sylow 2-subgroup, so it is nonnilpotent. It is also noncyclic, and its normal subgroups have the distinct orders 1, 3 and 6.",
+    "preparer": "site-publication-b3b5a32289f66109377eae3b0158572d53d9e2ea",
+    "reviewer": "site-review-zsce5p4F8WB94WzroDmj_XLnCR72IGyHKqFS2LI1qg4",
+    "source_sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461",
+    "target_digest": "63c6f0214013d6d9ba8b083bf44a0f354a8950ce63594f0b57cd73d6260ad4d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Angsuman Das"
+    ],
+    "locator": "Section 7, printed and PDF p. 9, Problem 7.1, the final question “Is this condition sufficient?”",
+    "path": "README.md",
+    "prior_credit": "Das proved necessity in Lemma 2.1(4) and asked about sufficiency in Problem 7.1. TrureTuring proves sufficiency at the cited revision by obtaining a prime congruence from a non-nilpotent group and constructing a noncyclic group of the same order whose normal subgroups are determined by their orders.",
+    "revision": "b3b5a32289f66109377eae3b0158572d53d9e2ea",
+    "sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461"
+  },
+  "source_digest": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461",
+  "sources": {
+    "README.md": {
+      "sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Nilpotent\n\n/-- A group structure on a finite carrier. -/\nstructure DasPropertyD.FiniteGroup where\n  carrier : Type\n  group : Group carrier\n  finite : Finite carrier\n\ninstance DasPropertyD.FiniteGroup.groupInstance\n    (G : DasPropertyD.FiniteGroup) : Group G.carrier := G.group\n\ninstance DasPropertyD.FiniteGroup.finiteInstance\n    (G : DasPropertyD.FiniteGroup) : Finite G.carrier := G.finite\n\n/-- Property D says that the order determines a normal subgroup. -/\ndef DasPropertyD.Holds (G : Type) [Group G] : Prop :=\n  ∀ U V : Subgroup G, U.Normal → V.Normal → Nat.card U = Nat.card V → U = V\n\n/-- Das's Problem 7.1, the sufficiency direction. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∃ H : DasPropertyD.FiniteGroup, Nat.card H.carrier = n ∧\n      ¬ Group.IsNilpotent H.carrier) →\n    ∃ G : DasPropertyD.FiniteGroup,\n      Nat.card G.carrier = n ∧ ¬ IsCyclic G.carrier ∧ DasPropertyD.Holds G.carrier\n",
+    "state": "preparing",
+    "target_digest": "63c6f0214013d6d9ba8b083bf44a0f354a8950ce63594f0b57cd73d6260ad4d1"
+  },
+  "target_id": "proposition"
+}
