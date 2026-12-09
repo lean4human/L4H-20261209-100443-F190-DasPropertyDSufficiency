@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100443-F190-DasPropertyDSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer for which there exists a non-nilpotent finite group $H$ of order $n$. Must there exist a noncyclic finite group $G$ of order $n$ with property D?",
+          "title": "Sufficiency in Das’s Problem 7.1 on orders admitting noncyclic groups with property D",
+          "value": "Together with Lemma 2.1(4), a positive answer characterizes the orders of noncyclic finite groups with property D as exactly the positive integers that occur as orders of non-nilpotent finite groups."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正整数，且存在一个阶为 $n$ 的非幂零有限群 $H$。是否一定存在一个阶为 $n$、具有性质 D 的非循环有限群 $G$？",
+          "title": "Das 问题 7.1 的充分性方向（具有性质 D 的非循环有限群的阶数）",
+          "value": "充分性一旦成立，结合引理 2.1(4) 即可刻画具有性质 D 的非循环有限群的可能阶数。这些阶数恰为非幂零有限群能够取到的阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Angsuman Das"
+        ],
+        "locator": "Section 7, printed and PDF p. 9, Problem 7.1, the final question “Is this condition sufficient?”",
+        "path": "README.md",
+        "prior_credit": "Das proved necessity in Lemma 2.1(4) and asked about sufficiency in Problem 7.1. TrureTuring proves sufficiency at the cited revision by obtaining a prime congruence from a non-nilpotent group and constructing a noncyclic group of the same order whose normal subgroups are determined by their orders.",
+        "revision": "b3b5a32289f66109377eae3b0158572d53d9e2ea",
+        "sha256": "13d49d4f21b2db2da45b98122c6e4d44e6276d1d4502016bdeade1fbd2863461"
+      },
+      "state": "preparing",
+      "target_digest": "63c6f0214013d6d9ba8b083bf44a0f354a8950ce63594f0b57cd73d6260ad4d1"
+    }
+  }
 }
